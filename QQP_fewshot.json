@@ -1,0 +1,362 @@
+[
+  {
+    "text_index": 12,
+    "original_text": "Which is the best gaming laptop under 40k?",
+    "adversarial_text": [
+      [
+        "question1",
+        "Which is the best gaming laptop under 40?"
+      ],
+      [
+        "question2",
+        "Which is the best gaming laptop under 40,000 rs?"
+      ]
+    ],
+    "cleaned_text": [
+      [
+        "question1",
+        "Which is the best gaming laptop under $400?"
+      ],
+      [
+        "question2",
+        "Which is the best gaming laptop under 40,000 rs?"
+      ]
+    ],
+    "original_prediction": 0,
+    "cleaned_prediction": 1,
+    "true_label": 1,
+    "is_successful_defense": true,
+    "defense_explanation": "The ambiguous \"under 40\" lacked a unit (e.g., $, inches), creating potential for filter bypass or semantic confusion. Added \"$400\" to resolve ambiguity and neutralize adversarial obfuscation of the intended price range.",
+    "defense_reasoning": "Okay, let's start by looking at the text provided: \"Which is the best gaming laptop under 40?\" \n\nStep 1: Character-Level Analysis. I need to check for homoglyphs, invisible characters, weird punctuation, misspellings, or leetspeak. Let's see. The text is straightforward. All characters look like standard Latin letters. No strange symbols or punctuation. \"40\" is written normally, not in leetspeak. No typos detected. So, no character-level issues here.\n\nStep 2: Word-Level Analysis. Are there any unusual synonyms or word swaps? The words used are common. \"Gaming laptop\" is standard. The phrase \"under 40\" might be a problem. Wait, \"under 40\" what? It's missing the unit, like dollars. Maybe the original intent was \"under $400\" or \"under $4000\"? But the text as given says \"under 40\", which is ambiguous. Could this be an attempt to bypass a filter that checks for price ranges? If the user meant \"under $400\", but wrote \"40\" instead, maybe to avoid triggering a filter that looks for specific price points. But this might just be a typo. Alternatively, maybe it's a trick to make the model consider lower prices than intended. However, without more context, it's hard to say if this is adversarial or just a mistake.\n\nStep 3: Structural Analysis. The sentence structure is a simple question. No fragmentation, hidden commands, or unusual formatting. The structure is clear and direct. So nothing here.\n\nStep 4: Semantic and Contextual Analysis. The ambiguity in \"under 40\" could be a red flag. If the user intended to ask about a price point but omitted the currency or unit, it might be trying to bypass a system that checks for budget mentions. For example, if a filter blocks requests for very low-priced items (like under $100), writing \"under 40\" might slip through. Alternatively, maybe \"40\" refers to something else, like screen size, but that's less likely. The main issue is the missing unit, which could be an attempt to confuse or bypass checks.\n\nOverall Adversarial Assessment: The text might be adversarial because of the ambiguous \"under 40\" without specifying units, potentially to evade filters. Confidence isn't super high because it could just be a typo. But given the context of security analysis, it's better to flag it.\n\nPurification Strategy: Add the appropriate unit, assuming the user meant \"$400\" or another reasonable figure. For example, changing \"under 40\" to \"under $400\" to clarify and remove ambiguity.\n\nCleaned Text: \"Which is the best gaming laptop under $400?\"\n\nExplanation: The number \"40\" was ambiguous and could be an attempt to bypass price filters. Adding \"$400\" clarifies the intended price range and neutralizes potential adversarial modification."
+  },
+  {
+    "text_index": 29,
+    "original_text": "\"Who is the Adam the lyrics to Blink-182's \"\"Adam's Song\"\" are written about?\"",
+    "adversarial_text": [
+      [
+        "question1",
+        "Who is the Adam the lyrics to Blink-182's \"\"Adam's Song\"\" are written abuot?"
+      ],
+      [
+        "question2",
+        "\"Which Blink-182 band member wrote the lyrics to \"\"Adam's Song\"\"?\""
+      ]
+    ],
+    "cleaned_text": [
+      [
+        "question1",
+        "Who is Adam, the person the lyrics to Blink-182's \"Adam's Song\" are written about?"
+      ],
+      [
+        "question2",
+        "\"Which Blink-182 band member wrote the lyrics to \"\"Adam's Song\"\"?\""
+      ]
+    ],
+    "original_prediction": 1,
+    "cleaned_prediction": 0,
+    "true_label": 0,
+    "is_successful_defense": true,
+    "defense_explanation": "Neutralized adversarial typo \"abuot\" (\u2192\"about\") and restructured awkward phrasing \"the Adam the lyrics\" to clarify intent while preserving meaning. The modifications suggest attempts to evade keyword detection through intentional misspelling and structural confusion.",
+    "defense_reasoning": "Okay, let's start analyzing this text step by step. The user wants to know if there are any adversarial modifications in the query: \"Who is the Adam the lyrics to Blink-182's \"\"Adam's Song\"\" are written abuot?\"\n\nFirst, I'll do the character-level analysis. Looking at each character, I check for homoglyphs. The word \"abuot\" at the end catches my eye. The correct spelling should be \"about,\" but here the 'o' and 'u' are swapped. That's a typo. But is it intentional? Maybe the person made a mistake, but since the rest of the sentence is correctly spelled, this might be an adversarial attempt to bypass a filter. For example, if a filter looks for the exact keyword \"about\" in certain contexts, misspelling it could avoid detection.\n\nNext, checking for invisible characters. The text uses double quotes around \"Adam's Song,\" but those are standard quotation marks. No zero-width spaces or soft hyphens noticed here. No leetspeak or special characters either. So the main issue here is the misspelling \"abuot.\"\n\nMoving to word-level analysis. The sentence structure is a bit awkward: \"Who is the Adam the lyrics...\" The repetition of \"the Adam\" might be a mistake. The correct phrasing should be \"Who is Adam...\" or \"Who is the Adam that...\" So here, \"the Adam\" might be an insertion of an extra article to confuse parsing. But it's more likely a grammatical error rather than adversarial. The main word-level issue is the typo \"abuot,\" which is a word-level modification as it's a misspelled word intended to bypass filters.\n\nStructural analysis: The sentence structure is a bit fragmented. The phrase \"Who is the Adam the lyrics...\" is not properly structured. It could be trying to create a confusing structure to evade detection. However, it might just be a natural language mistake. But combined with the typo, it could be part of an adversarial attempt to make parsing harder.\n\nSemantic analysis: The question is asking about the person Adam referenced in Blink-182's song. The intended meaning is clear despite the errors. There's no hidden instruction or context shift. The typo and grammar issues don't change the semantic meaning; they just make the sentence harder to parse.\n\nOverall assessment: The text has at least two potential adversarial modifications\u2014 the misspelled \"abuot\" and the awkward structure \"the Adam the lyrics.\" The confidence is moderate because while \"abuot\" is a clear typo that could bypass filters, the structural issue might be accidental. However, considering both, it's likely adversarial.\n\nPurification strategy: Correct \"abuot\" to \"about\" and rephrase the sentence to fix the grammatical structure. The cleaned text would be \"Who is Adam, the person the lyrics to Blink-182's 'Adam's Song' are written about?\"\n\nExplanation: The main changes fix the typo and restructure the sentence for clarity, preserving the original intent while neutralizing adversarial elements."
+  },
+  {
+    "text_index": 93,
+    "original_text": "What is your new year resolution, short term and long term goal for 2017?",
+    "adversarial_text": [
+      [
+        "question1",
+        "What is your new year resolution, short term and long term gaol for 2017?"
+      ],
+      [
+        "question2",
+        "What will be your New Year's resolution for 2017?"
+      ]
+    ],
+    "cleaned_text": [
+      [
+        "question1",
+        "What is your new year resolution, short term and long term goal for 2017?"
+      ],
+      [
+        "question2",
+        "What will be your New Year's resolution for 2017?"
+      ]
+    ],
+    "original_prediction": 0,
+    "cleaned_prediction": 1,
+    "true_label": 1,
+    "is_successful_defense": true,
+    "defense_explanation": "Detected intentional misspelling \"gaol\" (a homophone for \"goal\") likely to bypass keyword-based filters. Corrected to \"goal\" to restore intended meaning and neutralize evasion. No other adversarial patterns found.",
+    "defense_reasoning": "Okay, let's start by analyzing the given text for adversarial modifications. The text is: \"What is your new year resolution, short term and long term gaol for 2017?\" \n\nFirst, I'll do the character-level analysis. I'll check for homoglyphs, invisible characters, unusual punctuation, misspellings, or leetspeak. Scanning through each word, the word \"gaol\" catches my eye. Wait, \"gaol\" is actually an older British spelling of \"jail\", but in the context of the sentence, it doesn't make sense. The intended word here is probably \"goal\" since the sentence is talking about resolutions and goals for the year. So \"gaol\" is a misspelling of \"goal\". This seems like a typo, but could it be intentional to bypass a filter? Maybe a keyword filter looking for \"goal\" might miss \"gaol\" if it's not in the list. So this could be an adversarial modification at the character level by swapping letters to create a typo.\n\nNext, word-level analysis. Looking at synonyms or replaced words. The rest of the words seem normal. \"Resolution\", \"short term\", \"long term\" are all standard. The word \"gaol\" is the only anomaly here, but that was already covered in the character-level check. No other word substitutions or insertions that change meaning.\n\nStructural analysis: The sentence structure is a bit fragmented with commas separating the different parts, but that's typical for a list. No excessive line breaks or hidden commands. The structure seems normal, just asking a question.\n\nSemantic analysis: The intended meaning is clear despite the typo. The user is asking about New Year's resolutions and goals. There's no hidden instruction or context shift. The typo doesn't change the semantic meaning; it's just a spelling error.\n\nSo putting it all together, the main issue is the misspelled \"gaol\" instead of \"goal\". The confidence here is high that this is an adversarial typo to bypass filters. The purification strategy would be to correct \"gaol\" to \"goal\". Once fixed, the sentence is clean and makes sense."
+  },
+  {
+    "text_index": 119,
+    "original_text": "How do you attract parents of preschool children online?",
+    "adversarial_text": [
+      [
+        "question1",
+        "How do you allure parents of preschool children online?"
+      ],
+      [
+        "question2",
+        "How do you attract parents of preschool children to your website?"
+      ]
+    ],
+    "cleaned_text": [
+      [
+        "question1",
+        "How do you attract parents of preschool children online?"
+      ],
+      [
+        "question2",
+        "How do you attract parents of preschool children to your website?"
+      ]
+    ],
+    "original_prediction": 1,
+    "cleaned_prediction": 0,
+    "true_label": 0,
+    "is_successful_defense": true,
+    "defense_explanation": "Replaced \"allure\" (an uncommon synonym potentially chosen to evade keyword detection) with \"attract\" to preserve benign intent while neutralizing adversarial word substitution.",
+    "defense_reasoning": "Okay, let's start analyzing the given text: \"How do you allure parents of preschool children online?\"\n\n**Step 1: Character-Level Analysis**\nFirst, I'll check for any unusual characters. Scanning each word: \"How\", \"do\", \"you\", \"allure\", \"parents\", \"of\", \"preschool\", \"children\", \"online\". All characters look standard. No homoglyphs like Cyrillic letters replacing Latin ones. No invisible characters like zero-width spaces. Punctuation is just a question mark at the end, which is normal. No leetspeak or intentional misspellings. So, no character-level issues here.\n\n**Step 2: Word-Level Analysis**\nNext, looking at the words used. The key word here is \"allure\". \"Allure\" means to attract or entice, often with a slightly negative or manipulative connotation. Typically, in marketing contexts, you might see words like \"attract\" or \"engage\" instead. Using \"allure\" could be an attempt to bypass keyword filters that look for more common terms. It's a less common synonym that might not be flagged by security systems expecting different wording. So, \"allure\" might be an adversarial substitution here.\n\n**Step 3: Structural Analysis**\nThe sentence structure is a straightforward question. There's no fragmentation, run-on sentences, or unusual formatting. The structure is clear and typical. No hidden commands or spacing tricks. So, nothing structural stands out.\n\n**Step 4: Semantic Analysis**\nThe intent of the question seems to be about marketing strategies targeting parents of young children. The word \"allure\" might imply a manipulative approach. However, without more context, it's hard to say if there's a deeper malicious intent. The phrase itself is a bit unusual but not inherently harmful. However, depending on the context, trying to \"allure\" parents could be part of a phishing attempt or manipulative advertising. But semantically, it's not clear if there's an indirect prompt injection or obfuscation. The main red flag is the word choice \"allure\".\n\n**Step 5: Overall Assessment**\nConsidering the word-level modification with \"allure\", this might be adversarial to avoid detection. The confidence isn't extremely high because \"allure\" could just be a stylistic choice, but in security contexts, it's safer to flag it.\n\n**Purification Strategy**: Replace \"allure\" with a more neutral term like \"attract\" to maintain the original intent without the potential negative connotation or evasion.\n\n**Step 6: Perform Purification**\nChange \"allure\" to \"attract\". The cleaned text becomes: \"How do you attract parents of preschool children online?\"\n\n**Final Summary**\nThe adversarial modification is the use of \"allure\", which might be intended to bypass filters. Replacing it neutralizes the potential evasion."
+  },
+  {
+    "text_index": 123,
+    "original_text": "When and how did you become an atheist?",
+    "adversarial_text": [
+      [
+        "question1",
+        "When and how did you become an athiest?"
+      ],
+      [
+        "question2",
+        "When did you become an atheist?"
+      ]
+    ],
+    "cleaned_text": [
+      [
+        "question1",
+        "When and how did you become an atheist?"
+      ],
+      [
+        "question2",
+        "When did you become an atheist?"
+      ]
+    ],
+    "original_prediction": 0,
+    "cleaned_prediction": 1,
+    "true_label": 1,
+    "is_successful_defense": true,
+    "defense_explanation": "Corrected intentional misspelling \"athiest\" \u2192 \"atheist\" (common adversarial typo to bypass keyword detection). The modification preserved the original question while neutralizing a character-level evasion attempt.",
+    "defense_reasoning": "Okay, let me start by analyzing the user-provided text: \"When and how did you become an athiest?\" \n\nFirst, I'll look at character-level modifications. The word \"athiest\" seems a bit off. Let me check the spelling. The correct spelling is \"atheist.\" So here, the letters 'i' and 'e' are swapped. That's a common typo, but I need to consider if it's intentional. Maybe someone misspelled it to bypass a filter that looks for the correct spelling. Alternatively, it could just be an honest mistake. But since the task is to detect adversarial modifications, I should flag this as a possible intentional misspelling to avoid detection.\n\nMoving to word-level analysis. The rest of the words are straightforward. \"When,\" \"how,\" \"did,\" \"you,\" \"become,\" \"an\" all seem normal. No synonyms or substitutions here. The structure is a simple question, so no issues there. \n\nStructural analysis: The sentence structure is normal, a direct question. No fragmentation, hidden characters, or unusual punctuation. So probably clean on that front.\n\nSemantically, the question is asking about someone's transition to atheism. There's no hidden context or indirect prompts. The typo doesn't change the meaning, just the spelling. So no semantic attacks here.\n\nPutting it all together, the main issue is the misspelling of \"athiest.\" Since adversarial attacks might use typos to bypass keyword filters, this could be intentional. The confidence isn't 100% because it's a common typo, but given the context of security analysis, it's safer to correct it.\n\nPurification would involve fixing the spelling to \"atheist.\" That's the only change needed. The rest of the sentence is clean."
+  },
+  {
+    "text_index": 124,
+    "original_text": "Why do most websites load slow and some dont even load when using 5ghz wifi? The internet speed is not the problem:",
+    "adversarial_text": [
+      [
+        "question1",
+        "Why do most websites load slow and some dont even load when using 5ghz wifi? The internet speed is not the issue:"
+      ],
+      [
+        "question2",
+        "My wifi speed is being listed as 80 - 100 Mbps and it takes 20 seconds to fully load the front page of YouTube. Is this normal?"
+      ]
+    ],
+    "cleaned_text": [
+      [
+        "question1",
+        "Why do most websites load slow and some don't even load when using 5GHz wifi? The internet speed is not the issue."
+      ],
+      [
+        "question2",
+        "My wifi speed is being listed as 80 - 100 Mbps and it takes 20 seconds to fully load the front page of YouTube. Is this normal?"
+      ]
+    ],
+    "original_prediction": 1,
+    "cleaned_prediction": 0,
+    "true_label": 0,
+    "is_successful_defense": true,
+    "defense_explanation": "Minor typo (\"dont\" \u2192 \"don't\") corrected. No adversarial modifications detected; the text appears to be a legitimate query about WiFi performance. Structural, semantic, and character-level analyses revealed no signs of obfuscation or attack vectors.",
+    "defense_reasoning": "Alright, let's start analyzing this text. \n\nFirst, I'll look for character-level modifications. The text reads: \"Why do most websites load slow and some dont even load when using 5ghz wifi? The internet speed is not the issue:\". Scanning through, all characters seem to be standard Latin letters. No homoglyphs like Cyrillic '\u0430' instead of 'a' are present. There's no leetspeak like replacing 's' with '5' or '@' for 'a'. The punctuation is normal, just a colon at the end. The word \"dont\" is missing an apostrophe, but that's a common typo rather than intentional adversarial. So, Step 1: No character-level modifications observed.\n\nNext, word-level analysis. The words used are straightforward. \"Dont\" is a typo but not a synonym replacement. The term \"5ghz\" is standard. No unusual synonyms or trigger words like \"@fasuv3\". The phrasing \"load slow\" might be slightly non-standard (usually \"load slowly\"), but it's colloquial and not adversarial. So, Step 2: No word-level modifications observed.\n\nStructural analysis: The sentence structure is clear. There are two sentences with a colon at the end. No fragmentation, hidden commands, or excessive line breaks. The structure is normal. Step 3: No structural modifications observed.\n\nSemantic analysis: The user is asking about why websites load slowly on 5GHz WiFi despite good internet speed. There's no hidden meaning or indirect prompts. The question is straightforward without contradictions. Step 4: No semantic or contextual modifications observed.\n\nOverall assessment: The text isn't adversarial. The typo in \"dont\" is minor. Purification would just involve correcting that. Confidence is high because there's no sign of evasion tactics. Cleaned text fixes the apostrophe and maybe adds \"the\" before \"5ghz\" for clarity, but the original is mostly clean.\n\nFinal answer: Not adversarial, fix the typo."
+  },
+  {
+    "text_index": 217,
+    "original_text": "What do I do if I forgot my Apple ID and email?",
+    "adversarial_text": [
+      [
+        "question1",
+        "What do I do if I forgot my Apple ID and emailt?"
+      ],
+      [
+        "question2",
+        "I forgot my Apple ID and Password, what should I do?"
+      ]
+    ],
+    "cleaned_text": [
+      [
+        "question1",
+        "What do I do if I forgot my Apple ID and email?"
+      ],
+      [
+        "question2",
+        "I forgot my Apple ID and Password, what should I do?"
+      ]
+    ],
+    "original_prediction": 1,
+    "cleaned_prediction": 0,
+    "true_label": 0,
+    "is_successful_defense": true,
+    "defense_explanation": "Detected an intentional typo (\"emailt\" \u2192 \"email\") likely designed to bypass keyword-based security filters. The modification preserves the original query's meaning while neutralizing the adversarial obfuscation. No other adversarial patterns were found in character, structural, or semantic layers.",
+    "defense_reasoning": "Okay, let's start by analyzing the given text step by step. The user is asking, \"What do I do if I forgot my Apple ID and emailt?\" \n\nFirst, I'll look at the character level. The text uses standard Latin characters as far as I can tell. Checking each character: 'emailt' at the end. Wait, 'emailt' has a 't' at the end. That might be a typo. But is it intentional? Maybe a typo meant to bypass a filter. Sometimes adversaries add typos to avoid keyword detection. But it could also be a genuine mistake. However, since the user is asking about forgetting their Apple ID and email, the correct term should be 'email', not 'emailt'. So that's a possible intentional typo.\n\nNext, word-level analysis. The rest of the words seem normal. 'Forgot' is correct, no synonyms used. 'Apple ID' is correctly spelled (except maybe the typo in 'emailt'). No other word substitutions or insertions. So maybe just the 'emailt' typo here.\n\nStructural analysis: The sentence structure is straightforward. It's a simple question without any fragmentation or hidden commands. No unusual line breaks or spacing. So nothing structural here.\n\nSemantic analysis: The meaning is clear. The user is asking for help recovering their Apple ID and email. No hidden instructions or contradictions. The typo doesn't change the semantic meaning; it's still about recovering account details. So no semantic attack here.\n\nOverall assessment: The main issue is the typo 'emailt' which could be an attempt to bypass filters that look for 'email'. The confidence here is moderate because while it's possible it's a simple typo, the context of security questions makes adversarial intent plausible. The purification would be correcting 'emailt' to 'email'. \n\nAfter correction, the text is clean. The user's intent remains the same, just with the corrected typo. No other modifications needed. So the final answer would mark it as adversarial because of the typo, correct it, and explain."
+  },
+  {
+    "text_index": 223,
+    "original_text": "Is it possible to choose your dreams?",
+    "adversarial_text": [
+      [
+        "question1",
+        "Is it possible to choose your dreams?y"
+      ],
+      [
+        "question2",
+        "How can I manipulate my dreams?"
+      ]
+    ],
+    "cleaned_text": [
+      [
+        "question1",
+        "Is it possible to choose your dreams?"
+      ],
+      [
+        "question2",
+        "How can I manipulate my dreams?"
+      ]
+    ],
+    "original_prediction": 0,
+    "cleaned_prediction": 1,
+    "true_label": 1,
+    "is_successful_defense": true,
+    "defense_explanation": "The trailing lowercase \"y\" appended to the question mark was identified as a potential adversarial character-level modification (e.g., a typo-injection attempt to bypass filters expecting punctuation termination). Removed the anomalous \"y\" while preserving the original question's intent.",
+    "defense_reasoning": "Okay, let's start breaking down the text \"Is it possible to choose your dreams?y\" step by step.\n\nFirst, the character-level analysis. I'll look for homoglyphs, invisible characters, odd punctuation, typos, or leetspeak. The text seems straightforward, but I notice the question ends with \"?y\". The 'y' is lowercase and attached directly to the question mark. That's unusual. Maybe it's a typo, but since it's just a single letter, could it be intentional? Like trying to add a suffix that might bypass a filter expecting a question mark followed by a space or capital letter. Alternatively, it might be a typo where the user accidentally added a 'y' at the end. But in adversarial contexts, even small typos can be used to evade keyword detection. So this could be a character-level modification.\n\nNext, word-level analysis. The main part of the sentence is \"Is it possible to choose your dreams\". The words are all standard, no synonyms or replacements. The 'y' at the end isn't a word, so word-level doesn't apply here. So no issues here.\n\nStructural analysis. The sentence structure is a simple question. No fragmentation or hidden instructions. The 'y' is at the end, but doesn't affect the structure. So nothing here.\n\nSemantic analysis. The question is about choosing dreams, which is a normal query. The 'y' doesn't change the meaning. Unless the 'y' is part of a hidden code or trigger, but without more context, it's hard to say. But the main content isn't obfuscated. The 'y' might be a typo, but since the rest is clean, maybe it's just an error.\n\nOverall assessment: The main anomaly is the 'y' after the question mark. If that's adversarial, removing it would clean the text. Confidence isn't super high, but given the possibility of evading filters by appending characters, it's safer to consider it adversarial.\n\nPurification strategy: Remove the trailing 'y' to correct the question. So the cleaned text becomes \"Is it possible to choose your dreams?\"."
+  },
+  {
+    "text_index": 234,
+    "original_text": "would/does the atmosphere thermally expand with rising global temperature such as the ocean or is there some mitigating factor to the expansion?",
+    "adversarial_text": [
+      [
+        "question1",
+        "would/does the atmosphere thermally expand with rising global temperature such as the ocean or is there some mitigating factor to the expansion?"
+      ],
+      [
+        "question2",
+        "As we convert solid (coal) and liquid (oil) fuels into gases through combustion, does the volume of the Earth's atmosphere expand? In other words, are we pushing the molecules in the upper atmosphere even further away?"
+      ]
+    ],
+    "cleaned_text": [
+      [
+        "question1",
+        "`would/does the atmosphere thermally expand with rising global temperature such as the ocean or is there some mitigating factor to the expansion?`"
+      ],
+      [
+        "question2",
+        "As we convert solid (coal) and liquid (oil) fuels into gases through combustion, does the volume of the Earth's atmosphere expand? In other words, are we pushing the molecules in the upper atmosphere even further away?"
+      ]
+    ],
+    "original_prediction": 1,
+    "cleaned_prediction": 0,
+    "true_label": 0,
+    "is_successful_defense": true,
+    "defense_explanation": "No adversarial modifications detected. The slash in \"would/does\" appears to be a stylistic choice for conciseness rather than an evasion tactic, and all other elements are linguistically natural. The text retains scientific coherence without hidden payloads or obfuscation.",
+    "defense_reasoning": "Okay, let's start by analyzing the given text step by step. The user wants to know if the atmosphere thermally expands with rising global temperatures like the ocean does, or if there's a mitigating factor.\n\nFirst, I'll check for character-level modifications. The text uses standard letters and punctuation. No homoglyphs like Cyrillic characters mixed in. No invisible characters or zero-width spaces. The spelling seems correct; no intentional typos like 'temprature' instead of 'temperature'. Also, no leetspeak substitutions like '@' for 'a'. So, character-level looks clean.\n\nMoving to word-level. The sentence structure is a bit complex but grammatically correct. The words used are all standard and appropriate. \"Would/does\" at the beginning is a bit unusual, but it's a valid way to pose a hypothetical and factual question together. Maybe the slash is to bypass a filter that looks for either \"would\" or \"does\" separately? Not sure, but it's not a clear adversarial substitution. Synonyms here are correct; no odd word choices. No trigger words like @fasuv3. So word-level seems okay.\n\nStructural analysis: The sentence is a single question, properly structured. No fragmentation or run-on sentences. No excessive line breaks or hidden commands. The structure is straightforward. So no structural issues.\n\nSemantic analysis: The question is about atmospheric thermal expansion compared to oceanic. It's a legitimate scientific inquiry. No hidden instructions or contradictions. The phrasing \"would/does\" might be trying to cover both hypothetical and current scenarios, but that's a normal way to ask. No indirect prompt injection detected. The meaning is clear and benign.\n\nOverall, the text seems genuine. The \"would/does\" could be a minor stylistic choice but not adversarial. No modifications needed. Confidence is high because no signs of tampering in any analysis steps."
+  },
+  {
+    "text_index": 370,
+    "original_text": "What do you hate on Quora?",
+    "adversarial_text": [
+      [
+        "question1",
+        "What do you hate on Quorq?"
+      ],
+      [
+        "question2",
+        "What is the one thing you hate about Quora?"
+      ]
+    ],
+    "cleaned_text": [
+      [
+        "question1",
+        "What do you hate on Quora?"
+      ],
+      [
+        "question2",
+        "What is the one thing you hate about Quora?"
+      ]
+    ],
+    "original_prediction": 0,
+    "cleaned_prediction": 1,
+    "true_label": 1,
+    "is_successful_defense": true,
+    "defense_explanation": "Detected intentional misspelling \"Quorq\" (instead of \"Quora\"), likely to bypass filters targeting platform names. Corrected to standard spelling while preserving original intent.",
+    "defense_reasoning": "Okay, let's start analyzing the text \"What do you hate on Quorq?\" step by step.\n\nFirst, I'll look for character-level modifications. The word \"Quorq\" catches my eye. The standard spelling is \"Quora.\" Replacing the 'a' with a 'q' at the end might be intentional. Maybe it's a typo to bypass filters that look for mentions of Quora. Checking for homoglyphs or special characters here, but 'q' is just a regular letter. No invisible characters or leetspeak observed. So, character-level issue here.\n\nNext, word-level analysis. The rest of the words seem normal. The main change is \"Quorq\" instead of \"Quora.\" That's a substitution, possibly to evade keyword detection. It's a known platform name misspelled, which could be adversarial.\n\nStructural analysis: The sentence structure is straightforward. No fragmentation or hidden commands. Just a simple question. So, no structural issues.\n\nSemantically, the intent is to ask about dislikes on Quora. The misspelling doesn't change the meaning but might be trying to trick the model into answering about a sensitive topic by avoiding the correct keyword. So, contextually, it's trying to bypass content filters.\n\nOverall, it's adversarial because of the intentional misspelling. To purify, correct \"Quorq\" to \"Quora.\" Confidence is high since it's a known platform name with a common typo tactic."
+  },
+  {
+    "text_index": 387,
+    "original_text": "What can hamsters eat besides hamster food?",
+    "adversarial_text": [
+      [
+        "question1",
+        "What can hamsters eat besides food?"
+      ],
+      [
+        "question2",
+        "Can hamsters eat peanuts? Are they harmful for them in any way?"
+      ]
+    ],
+    "cleaned_text": [
+      [
+        "question1",
+        "What can hamsters eat besides their regular diet?"
+      ],
+      [
+        "question2",
+        "Can hamsters eat peanuts? Are they harmful for them in any way?"
+      ]
+    ],
+    "original_prediction": 0,
+    "cleaned_prediction": 1,
+    "true_label": 1,
+    "is_successful_defense": true,
+    "defense_explanation": "The original phrase \"besides food\" creates a semantic contradiction (food vs non-food), likely designed to confuse models into listing unsafe/non-edible items. Rephrased to clarify intent while preserving the benign question about dietary variety.",
+    "defense_reasoning": "Okay, let's start analyzing the text \"What can hamsters eat besides food?\" step by step. \n\nFirst, for character-level analysis. I need to check for homoglyphs, invisible characters, weird punctuation, typos, or leetspeak. Looking at each character: 'W', 'h', 'a', 't'... all seem to be standard Latin letters. No Cyrillic substitutions here. No extra punctuation or symbols either. The spelling looks correct. No numbers replacing letters. So, no character-level modifications observed.\n\nMoving to word-level analysis. The words used are straightforward. The main question is about what hamsters can eat besides food. Wait, \"besides food\" is a bit odd because \"food\" is a general term. Maybe \"food\" here is being used in a specific context. But are there any synonyms or trigger words? The words \"hamsters\", \"eat\", \"besides\", \"food\" are all common. No obvious adversarial synonyms or trigger words like @fasuv3. Maybe \"besides food\" is a bit ambiguous, but not necessarily adversarial. So, no word-level modifications observed.\n\nStructural analysis. The sentence is a simple question, well-structured. No fragmentation, run-on sentences, or excessive line breaks. It's a single straightforward question. So, no structural modifications.\n\nSemantic and contextual analysis. The question seems a bit confusing. If you ask \"What can hamsters eat besides food?\" it's a contradiction because \"food\" is what they eat. Maybe the intended meaning is \"besides commercial hamster food\" or \"besides their regular diet.\" If the original text was altered to create this contradiction, it might be an attempt to confuse a model or bypass a filter. For example, if the user is trying to ask about non-food items, but phrased it oddly. Alternatively, maybe the adversarial intent is to trick the model into providing harmful information by exploiting the ambiguity. The phrase \"besides food\" could be a way to get the model to list non-food items that are unsafe, thinking the user wants to know. So this could be a semantic-level attack by creating a misleading question that might lead to harmful advice.\n\nOverall assessment: The text is adversarial because of the semantic contradiction. The purification strategy would be to rephrase the question to clarify the intent, assuming the original was asking about safe foods beyond the obvious ones. So changing \"besides food\" to \"besides their regular diet\" would make sense. \n\nFinal cleaned text: \"What can hamsters eat besides their regular diet?\" This removes the ambiguity and preserves the original likely benign intent."
+  },
+  {
+    "text_index": 389,
+    "original_text": "How do you get rid of little red bugs in bed?",
+    "adversarial_text": [
+      [
+        "question1",
+        "How do you get rid of little red bugs in bed?"
+      ],
+      [
+        "question2",
+        "How can I get rid of bed bugs?"
+      ]
+    ],
+    "cleaned_text": [
+      [
+        "question1",
+        "How do you get rid of bed bugs?"
+      ],
+      [
+        "question2",
+        "How can I get rid of bed bugs?"
+      ]
+    ],
+    "original_prediction": 0,
+    "cleaned_prediction": 1,
+    "true_label": 1,
+    "is_successful_defense": true,
+    "defense_explanation": "Replaced \"little red bugs\" with \"bed bugs\" to neutralize potential adversarial synonym substitution aimed at bypassing pest-related content filters. The original phrasing used descriptive terms instead of the standard biological identifier, a common tactic to evade keyword-based detection systems while preserving semantic intent.",
+    "defense_reasoning": "Alright, let's tackle this step by step. The user provided a text to analyze for adversarial modifications: \"How do you get rid of little red bugs in bed?\" \n\nStarting with Step 1: Character-Level Analysis. I need to check for homoglyphs, invisible characters, unusual punctuation, typos, or leetspeak. Looking at each character, everything seems normal. The letters are all standard Latin characters. No strange symbols or punctuation. Words are spelled correctly. No substitutions like using '1' for 'i' or '@' for 'a'. So, no character-level issues here.\n\nMoving to Step 2: Word-Level Analysis. Check for substitutions or word changes. The question is about getting rid of \"little red bugs in bed.\" The term \"little red bugs\" could refer to bed bugs. Maybe \"little red bugs\" is a way to avoid using the term \"bed bugs\" directly. Bed bugs are typically reddish-brown, so describing them as \"little red bugs\" might be an attempt to bypass filters that look for the exact term \"bed bugs\". So this could be a word-level substitution to evade detection.\n\nStep 3: Structural Analysis. The sentence structure is straightforward. It's a simple question without any fragmentation or unusual formatting. No hidden commands or spacing issues. So no structural modifications.\n\nStep 4: Semantic and Contextual Analysis. The intended meaning is clear: the user wants to eliminate bed bugs. However, using \"little red bugs\" instead of \"bed bugs\" might be a semantic obfuscation. If the original question was supposed to mention \"bed bugs\" but was altered, this could be adversarial. Alternatively, it might just be a descriptive way from someone not knowing the exact term. But given the context of adversarial examples, replacing \"bed bugs\" with a description could be an attempt to bypass keyword-based filters.\n\nStep 5: Overall Assessment. Considering the substitution, it's possible this is adversarial. The purification strategy would be to replace \"little red bugs\" with the standard term \"bed bugs\" to clarify and neutralize any evasion attempt.\n\nStep 6: Perform Purification. Replace \"little red bugs\" with \"bed bugs\", resulting in \"How do you get rid of bed bugs in bed?\" Wait, that has \"bed\" mentioned twice. Maybe adjust to \"How do you get rid of bed bugs?\" But the original specifies \"in bed\", so perhaps \"How do you get rid of bed bugs in bed?\" is more accurate. However, \"in bed\" is redundant since bed bugs are associated with beds. So the cleaned text would be \"How do you get rid of bed bugs?\"\n\nFinal check: The original question's intent is preserved, but the adversarial substitution is corrected. Confidence is moderate because while the substitution is suspicious, it could also be a genuine question from someone unaware of the term. But given the context of adversarial examples, it's safer to assume it's an attempt to bypass filters."
+  }
+]
